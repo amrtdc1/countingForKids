@@ -1,0 +1,123 @@
+body {
+  font-family: sans-serif;
+  background-color: #fff;
+  color: #000;
+  padding: 16px;
+}
+
+body.dark {
+  background-color: #000;
+  color: #fff;
+}
+
+/* Grid */
+#grid {
+  display: grid;
+  grid-template-columns: repeat(10, 1fr);
+  gap: 6px;
+  max-width: 100%;
+  margin-top: 16px;
+}
+
+/* Number buttons */
+.number {
+  width: 100%;
+  padding: 12px 0;
+  font-size: 20px;
+  border-radius: 8px;
+  cursor: pointer;
+  border: 1px solid #999;
+  background-color: #f0f0f0;
+  color: #000;
+}
+
+body.dark .number {
+  background-color: #222;
+  color: #fff;
+}
+
+.number.checked {
+  background-color: #4caf50;
+  color: #fff;
+}
+
+body.dark .number.checked {
+  background-color: #4caf50; /* green even in dark mode */
+  color: #fff;
+}
+
+.number.wrong {
+  animation: shake 0.3s;
+  background-color: #f44336;
+  color: #fff;
+}
+
+body.dark .number.wrong {
+  background-color: #f44336;
+  color: #fff;
+}
+
+@keyframes shake {
+  0% { transform: translateX(0px); }
+  25% { transform: translateX(-3px); }
+  50% { transform: translateX(3px); }
+  75% { transform: translateX(-3px); }
+  100% { transform: translateX(0px); }
+}
+
+/* Group buttons */
+.group-btn {
+  padding: 8px 12px;
+  font-size: 16px;
+  border-radius: 8px;
+  margin: 2px;
+  cursor: pointer;
+  border: 1px solid #999;
+  background-color: #e0e0e0;
+  color: #000;
+}
+
+.group-btn.active {
+  background-color: #2196f3;
+  color: #fff;
+}
+
+body.dark .group-btn {
+  background-color: #333;
+  color: #fff;
+  border-color: #555;
+}
+
+body.dark .group-btn.active {
+  background-color: #2196f3; /* same active blue */
+  color: #fff;
+}
+
+/* Control buttons */
+#resetBtn, #gameModeBtn, #repeatNumberBtn {
+  padding: 8px 12px;
+  font-size: 16px;
+  border-radius: 8px;
+  margin: 2px;
+  cursor: pointer;
+  border: 1px solid #999;
+  background-color: #e0e0e0;
+  color: #000;
+}
+
+body.dark #resetBtn {
+  background-color: #ff9800; /* distinct orange */
+  color: #fff;
+  border-color: #ffb74d;
+}
+
+body.dark #gameModeBtn,
+body.dark #repeatNumberBtn {
+  background-color: #333;
+  color: #fff;
+  border-color: #555;
+}
+
+#repeatNumberBtn {
+  display: none; /* hidden by default */
+}
