@@ -9,6 +9,7 @@ const rangeStartInput = document.getElementById("rangeStartInput");
 const rangeEndInput = document.getElementById("rangeEndInput");
 const applyRangeBtn = document.getElementById("applyRangeBtn");
 const rangeStatus = document.getElementById("rangeStatus");
+const gameRangeStatusDisplay = document.getElementById("gameRangeStatusDisplay");
 
 const MIN_NUMBER = 1;
 const MAX_NUMBER = 1000;
@@ -31,6 +32,10 @@ let previousView = {
 };
 let gameRangeStart = MIN_NUMBER;
 let gameRangeEnd = MAX_NUMBER;
+
+function updateGameModeLayout() {
+  document.body.classList.toggle("in-game-mode", gameMode);
+}
 
 // Sounds
 const correctSound = new Audio("sounds/correct.mp3");
@@ -227,6 +232,7 @@ renderGrid(MIN_NUMBER, MAX_NUMBER);
 // ---------------------- GAME MODE ---------------------- //
 gameModeBtn.addEventListener("click", () => {
   gameMode = !gameMode;
+  updateGameModeLayout();
 
   if (gameMode) {
     previousView = {
@@ -237,6 +243,7 @@ gameModeBtn.addEventListener("click", () => {
     gameModeBtn.textContent = "Exit Game Mode";
     setActiveGroupButton(null);
     renderGrid(gameRangeStart, gameRangeEnd);
+    grid.scrollIntoView({ behavior: "smooth", block: "start" });
     startGameMode();
   } else {
     gameModeBtn.textContent = "Start Game Mode";
@@ -263,6 +270,7 @@ function startGameMode() {
   if (uncheckedNumbers.length === 0) {
     alert("🎉 All numbers completed! Great job!");
     gameMode = false;
+    updateGameModeLayout();
     gameModeBtn.textContent = "Start Game Mode";
     currentTargetNumber = null;
     setActiveGroupButton(previousView.activeButton || showAllBtn);
@@ -281,6 +289,7 @@ function startGameMode() {
 // ---------------------- GAME RANGE ---------------------- //
 function updateRangeStatus() {
   rangeStatus.textContent = `Current: ${gameRangeStart}-${gameRangeEnd}`;
+  gameRangeStatusDisplay.textContent = `Range: ${gameRangeStart}-${gameRangeEnd}`;
 }
 
 function updateRangeInputsVisibility() {
