@@ -5,6 +5,10 @@ const themeSelect = document.getElementById("themeSelect");
 const gameModeBtn = document.getElementById("gameModeBtn");
 const repeatNumberBtn = document.getElementById("repeatNumberBtn");
 
+const MIN_NUMBER = 1;
+const MAX_NUMBER = 1000;
+const GROUP_SIZE = 10;
+
 // Hide Repeat Number button initially
 repeatNumberBtn.style.display = "none";
 
@@ -53,13 +57,13 @@ showAllBtn.classList.add("group-btn", "active");
 showAllBtn.addEventListener("click", () => {
   document.querySelectorAll(".group-btn").forEach(b => b.classList.remove("active"));
   showAllBtn.classList.add("active");
-  renderGrid(1, 100);
+  renderGrid(MIN_NUMBER, MAX_NUMBER);
 });
 groupsDiv.appendChild(showAllBtn);
 
-for (let g = 0; g < 10; g++) {
-  const start = g * 10 + 1;
-  const end = start + 9;
+for (let g = 0; g < Math.ceil((MAX_NUMBER - MIN_NUMBER + 1) / GROUP_SIZE); g++) {
+  const start = MIN_NUMBER + g * GROUP_SIZE;
+  const end = Math.min(start + GROUP_SIZE - 1, MAX_NUMBER);
   const btn = document.createElement("button");
   btn.textContent = `${start}–${end}`;
   btn.classList.add("group-btn");
@@ -180,7 +184,7 @@ resetBtn.addEventListener("click", () => {
 });
 
 // ---------------------- INITIAL RENDER ---------------------- //
-renderGrid(1, 100);
+renderGrid(MIN_NUMBER, MAX_NUMBER);
 
 // ---------------------- GAME MODE ---------------------- //
 gameModeBtn.addEventListener("click", () => {
