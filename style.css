@@ -17,6 +17,31 @@ h1 {
   margin: 0 0 4px;
 }
 
+#gameActions,
+#setupControls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+#setupControls {
+  width: 100%;
+}
+
+#gameModePanel {
+  display: none;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  margin-top: 2px;
+  padding: 8px 10px;
+  border: 1px solid #5f9ea0;
+  border-radius: 8px;
+  background-color: #e8f7f7;
+  font-weight: 700;
+}
+
 body.dark {
   background-color: #000;
   color: #fff;
@@ -105,6 +130,34 @@ body.dark .group-btn.active {
   color: #fff;
 }
 
+body.in-game-mode #groups {
+  display: none;
+}
+
+body.in-game-mode #setupControls {
+  display: none;
+}
+
+body.in-game-mode #gameModePanel {
+  display: flex;
+}
+
+body.in-game-mode header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background-color: #fff;
+  padding: 10px 0;
+  margin: -16px -16px 8px;
+  padding-left: 16px;
+  padding-right: 16px;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.12);
+}
+
+body.in-game-mode #grid {
+  scroll-margin-top: 110px;
+}
+
 /* Control buttons */
 #resetBtn, #gameModeBtn, #repeatNumberBtn {
   padding: 8px 12px;
@@ -128,6 +181,17 @@ body.dark #repeatNumberBtn {
   background-color: #333;
   color: #fff;
   border-color: #555;
+}
+
+body.dark #gameModePanel {
+  background-color: #12333a;
+  color: #e9ffff;
+  border-color: #2d7f8a;
+}
+
+body.dark.in-game-mode header {
+  background-color: #000;
+  box-shadow: 0 2px 10px rgba(255, 255, 255, 0.12);
 }
 
 #repeatNumberBtn {
@@ -177,6 +241,42 @@ body.dark #gameRangeControls button {
 
   #gameRangeControls {
     gap: 4px;
+  }
+
+  #gameModePanel {
+    font-size: 14px;
+    gap: 8px;
+  }
+
+  body.in-game-mode header {
+    padding-top: 6px;
+    padding-bottom: 6px;
+    margin-bottom: 6px;
+  }
+
+  body.in-game-mode h1 {
+    font-size: 20px;
+    margin-bottom: 2px;
+  }
+
+  body.in-game-mode #gameActions {
+    gap: 6px;
+  }
+
+  body.in-game-mode #gameModeBtn,
+  body.in-game-mode #repeatNumberBtn {
+    padding: 6px 10px;
+    font-size: 14px;
+  }
+
+  body.in-game-mode #gameModePanel {
+    padding: 6px 8px;
+    font-size: 13px;
+    gap: 6px;
+  }
+
+  body.in-game-mode #grid {
+    scroll-margin-top: 90px;
   }
 
   #rangeStatus {
