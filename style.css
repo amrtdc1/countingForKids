@@ -5,6 +5,18 @@ body {
   padding: 16px;
 }
 
+header {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+}
+
+h1 {
+  flex-basis: 100%;
+  margin: 0 0 4px;
+}
+
 body.dark {
   background-color: #000;
   color: #fff;
@@ -120,4 +132,54 @@ body.dark #repeatNumberBtn {
 
 #repeatNumberBtn {
   display: none; /* hidden by default */
+}
+
+#gameRangeControls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  width: 100%;
+  margin-top: 4px;
+}
+
+#gameRangeControls input,
+#gameRangeControls select,
+#gameRangeControls button {
+  padding: 6px 8px;
+  border-radius: 8px;
+  border: 1px solid #999;
+  font-size: 14px;
+}
+
+#rangeStartInput,
+#rangeEndInput {
+  width: 86px;
+}
+
+#rangeStatus {
+  font-size: 14px;
+  font-weight: 600;
+}
+
+body.dark #gameRangeControls input,
+body.dark #gameRangeControls select,
+body.dark #gameRangeControls button {
+  background-color: #333;
+  color: #fff;
+  border-color: #555;
+}
+
+@media (max-width: 700px) {
+  #grid {
+    grid-template-columns: repeat(5, 1fr);
+  }
+
+  #gameRangeControls {
+    gap: 4px;
+  }
+
+  #rangeStatus {
+    flex-basis: 100%;
+  }
 }
