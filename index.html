@@ -18,6 +18,21 @@
     <button id="resetBtn">Reset Progress</button>
     <button id="gameModeBtn">Start Game Mode</button>
     <button id="repeatNumberBtn">🔊 Repeat Number</button>
+    <div id="gameRangeControls">
+      <label for="rangePreset">Game Range:</label>
+      <select id="rangePreset">
+        <option value="1-50">1-50</option>
+        <option value="1-100">1-100</option>
+        <option value="1-500">1-500</option>
+        <option value="1-1000" selected>1-1000</option>
+        <option value="custom">Custom</option>
+      </select>
+      <input id="rangeStartInput" type="number" min="1" max="1000" value="1" aria-label="Range start">
+      <span>to</span>
+      <input id="rangeEndInput" type="number" min="1" max="1000" value="1000" aria-label="Range end">
+      <button id="applyRangeBtn">Apply Range</button>
+      <span id="rangeStatus">Current: 1-1000</span>
+    </div>
   </header>
 
   <div id="groups"></div>
